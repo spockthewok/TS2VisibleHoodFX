@@ -2,7 +2,7 @@
 #include "common.h"
 #include "TS2/cTSSGSystem.h"
 #include <algorithm>
-#include <string>
+#include <string_view>
 
 namespace
 {
@@ -31,9 +31,9 @@ namespace Decals
 
         if (currDecal)
         {
-            std::string decalName(currDecal);
+            std::string_view decalName(currDecal);
 
-            if (decalName.find("terraineditring") != std::string::npos)
+            if (decalName.find("terraineditring") != std::string_view::npos)
                 return system->OverlayManager(0); // Lot terrain overlay manager
         }
 

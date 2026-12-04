@@ -26,16 +26,16 @@ namespace nTSSG
         float tX = currX - static_cast<float>(gridX);
         float tY = currY - static_cast<float>(gridY);
 
-        cVector h00 = heightMap[(gridX * gridWidth) + (gridY * 2)];
-        cVector h10 = heightMap[((gridX + 1) * gridWidth) + (gridY * 2)];
-        cVector h01 = heightMap[(gridX * gridWidth) + ((gridY + 1) * 2)];
-        cVector h11 = heightMap[((gridX + 1) * gridWidth) + ((gridY + 1) * 2)];
+        const float &z00 = heightMap[(gridX * gridWidth) + (gridY * 2)].z;
+        const float &z10 = heightMap[((gridX + 1) * gridWidth) + (gridY * 2)].z;
+        const float &z01 = heightMap[(gridX * gridWidth) + ((gridY + 1) * 2)].z;
+        const float &z11 = heightMap[((gridX + 1) * gridWidth) + ((gridY + 1) * 2)].z;
 
-        float top = std::lerp(h00.z, h10.z, tX);
-        float bottom = std::lerp(h01.z, h11.z, tX);
+        float top = std::lerp(z00, z10, tX);
+        float bottom = std::lerp(z01, z11, tX);
         float height = std::lerp(top, bottom, tY);
 
-        if (!std::isfinite(height) || height == 0)
+        if (!std::isfinite(height))
             return static_cast<float>(std::numeric_limits<UINT>::max());
 
         return height;
@@ -59,10 +59,10 @@ namespace nTSSG
         float tX = currX - static_cast<float>(gridX);
         float tY = currY - static_cast<float>(gridY);
 
-        cSlice n00 = normals[(gridX * gridWidth) + (gridY * 2)];
-        cSlice n10 = normals[((gridX + 1) * gridWidth) + (gridY * 2)];
-        cSlice n01 = normals[(gridX * gridWidth) + ((gridY + 1) * 2)];
-        cSlice n11 = normals[((gridX + 1) * gridWidth) + ((gridY + 1) * 2)];
+        const cSlice &n00 = normals[(gridX * gridWidth) + (gridY * 2)];
+        const cSlice &n10 = normals[((gridX + 1) * gridWidth) + (gridY * 2)];
+        const cSlice &n01 = normals[(gridX * gridWidth) + ((gridY + 1) * 2)];
+        const cSlice &n11 = normals[((gridX + 1) * gridWidth) + ((gridY + 1) * 2)];
 
         cSlice top, bottom;
 

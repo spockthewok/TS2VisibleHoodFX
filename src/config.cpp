@@ -16,17 +16,18 @@ namespace Config
     bool waterSparkles = false;
     bool lotBridges = true;
 
-    static std::string GetModuleName()
+    static std::wstring GetModuleName()
     {
-        char buffer[MAX_PATH];
+        // Windows can support path lengths up to ~32,767 chars long
+        constexpr size_t pathMax = std::numeric_limits<short>::max();
+        std::wstring buffer(pathMax, L'\0');
 
-        DWORD pathLen = GetModuleFileNameA(nullptr, buffer, MAX_PATH);
+        DWORD pathLen = GetModuleFileNameW(nullptr, buffer.data(), static_cast<DWORD>(pathMax));
 
-        if (pathLen == 0 || pathLen == MAX_PATH)
-            return "";
+        if (pathLen == 0 || pathLen == pathMax)
+            return L"";
 
-        std::filesystem::path exePath(buffer);
-        return exePath.filename().string();
+        return std::filesystem::path(buffer).filename().wstring();
     }
 
     template <typename T>
@@ -72,7 +73,7 @@ namespace Config
     {
         std::filesystem::path configName = configNameBase;
 
-        if (GetModuleName().find("RPC.exe") != std::string::npos)
+        if (GetModuleName().find(L"RPC.exe") != std::wstring::npos)
             configName = configNameRPC;
 
         mINI::INIFile file(configName);

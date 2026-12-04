@@ -52,13 +52,13 @@ namespace nTSSG
         float tY = currY - static_cast<float>(gridY);
 
         // I'm assuming the coord system is the same as a 2D array, where (0,0) is top left
-        cVector h00 = this->heightMap[gridX + (gridY * this->gridWidth)];
-        cVector h10 = this->heightMap[(gridX + 1) + (gridY * this->gridWidth)];
-        cVector h01 = this->heightMap[gridX + ((gridY + 1) * this->gridWidth)];
-        cVector h11 = this->heightMap[(gridX + 1) + ((gridY + 1) * this->gridWidth)];
+        const float &z00 = this->heightMap[gridX + (gridY * this->gridWidth)].z;
+        const float &z10 = this->heightMap[(gridX + 1) + (gridY * this->gridWidth)].z;
+        const float &z01 = this->heightMap[gridX + ((gridY + 1) * this->gridWidth)].z;
+        const float &z11 = this->heightMap[(gridX + 1) + ((gridY + 1) * this->gridWidth)].z;
 
-        float top = std::lerp(h00.z, h10.z, tX);
-        float bottom = std::lerp(h01.z, h11.z, tX);
+        float top = std::lerp(z00, z10, tX);
+        float bottom = std::lerp(z01, z11, tX);
         float terrainHeight = std::lerp(top, bottom, tY);
 
         if (!std::isfinite(terrainHeight) || terrainHeight == 0)
@@ -84,10 +84,10 @@ namespace nTSSG
         float tX = currX - static_cast<float>(gridX);
         float tY = currY - static_cast<float>(gridY);
 
-        cSlice n00 = this->normals[gridX + (gridY * this->gridWidth)];
-        cSlice n10 = this->normals[(gridX + 1) + (gridY * this->gridWidth)];
-        cSlice n01 = this->normals[gridX + ((gridY + 1) * this->gridWidth)];
-        cSlice n11 = this->normals[(gridX + 1) + ((gridY + 1) * this->gridWidth)];
+        const cSlice &n00 = this->normals[gridX + (gridY * this->gridWidth)];
+        const cSlice &n10 = this->normals[(gridX + 1) + (gridY * this->gridWidth)];
+        const cSlice &n01 = this->normals[gridX + ((gridY + 1) * this->gridWidth)];
+        const cSlice &n11 = this->normals[(gridX + 1) + ((gridY + 1) * this->gridWidth)];
 
         cSlice top, bottom;
 

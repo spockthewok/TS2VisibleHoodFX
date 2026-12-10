@@ -2,7 +2,7 @@
 #include "TS2/base.h"
 #include "TS2/cTSSGSystem.h"
 #include "TS2/cTSNHoodTerrain.h"
-#include <string>
+#include <string_view>
 
 namespace Common
 {
@@ -41,7 +41,7 @@ namespace Common
 
         // Game's vars often haven't been updated when we want to check state
         // We instead use the current lot's name to determine state
-        std::string lotName(*reinterpret_cast<const char **>(lotInfo + 0x1C));
+        std::string_view lotName(*reinterpret_cast<const char **>(lotInfo + 0x1C));
 
         // All lot names follow this structure: "NHoodID-LotX", where X is lot number
         // CAS lots are either "CAS!" or "YACAS!", string will be blank if in neighbourhood

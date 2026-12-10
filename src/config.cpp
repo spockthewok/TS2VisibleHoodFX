@@ -18,14 +18,16 @@ namespace Config
 
     static std::wstring GetModuleName()
     {
-        // Windows can support path lengths up to ~32,767 chars long
+        // Windows 10+ can support paths up to ~32,767 chars long
         constexpr size_t pathMax = std::numeric_limits<short>::max();
         std::wstring buffer(pathMax, L'\0');
 
-        DWORD pathLen = GetModuleFileNameW(nullptr, buffer.data(), static_cast<DWORD>(pathMax));
+        DWORD pathLen = GetModuleFileNameW(nullptr, buffer.data(), pathMax);
 
         if (pathLen == 0 || pathLen == pathMax)
             return L"";
+
+        buffer.resize(pathLen);
 
         return std::filesystem::path(buffer).filename().wstring();
     }

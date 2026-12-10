@@ -8,6 +8,6 @@ public:
 };
 
 // These are child classes of cTSNHoodOccupant
-// We don't use any of their unique methods, so we're typedefing for the sake of correctness
-typedef cTSNHoodOccupant cTSNHoodPropOccupant;
-typedef cTSNHoodOccupant cTSNHoodRoadOccupantWithModel;
+// We don't use any of their unique methods, so we're aliasing for the sake of correctness
+using cTSNHoodPropOccupant = cTSNHoodOccupant;
+using cTSNHoodRoadOccupantWithModel = cTSNHoodOccupant;

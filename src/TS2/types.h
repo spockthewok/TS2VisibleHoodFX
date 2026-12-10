@@ -5,7 +5,7 @@ struct cVector
     float x, y, z;
 };
 
-typedef cVector cSlice;
+using cSlice = cVector;
 
 struct cQuaternion
 {

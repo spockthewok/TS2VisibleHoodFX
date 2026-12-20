@@ -8,4 +8,5 @@ namespace Decals
     extern "C" void GetCurrentMaterial();
     extern "C" void ColourDecals();
     extern "C" void CheckOverlayBounds();
+    extern "C" void FlipOverlayDiagonal();
 }

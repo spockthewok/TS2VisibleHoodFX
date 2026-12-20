@@ -13,9 +13,9 @@ Allows neighbourhood-exclusive details such as bridges, particle effects, and de
 [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader).
 
 ## Known Issues
-- Decals that overlap the current lot bounds will be cut off.
-
-- Decals may have square holes appear in them &mdash; this is caused by the depth testing/camera clipping formula the game uses.
+- Decals that overlap the current lot bounds will be cut off &mdash; this is because the lot terrain and lot skirt are two separate entities, and decals can only
+be assigned to one of them. Furthermore, the lot skirt deliberately avoids drawing its overlays within the lot bounds, as doing so causes z-fighting with the lot
+overlays (i.e. shadows). Although it looks odd, this behaviour seems preferable over having a low resolution decal covering some/all of a lot.
 
 ## Installation
 ### <ins>Plugin</ins>
@@ -111,6 +111,6 @@ boulder model that certain effects place.
 
 [LazyDuchess](https://github.com/LazyDuchess), for the hooking code used in this mod.
 
-[dreadpirate](https://www.tumblr.com/dreadpirate), for their [shader fixes](https://www.tumblr.com/dreadpirate/179182314487/blue-snow-no-more-shader-fixes-ive-included).
+[Dreadpirate](https://www.tumblr.com/dreadpirate), for their [shader fixes](https://www.tumblr.com/dreadpirate/179182314487/blue-snow-no-more-shader-fixes-ive-included).
 
 [Nopke](https://modthesims.info/m/9742948), for [Sky Fix](https://modthesims.info/d/569032/sky-fix.html).

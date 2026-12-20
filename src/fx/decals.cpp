@@ -12,7 +12,8 @@ namespace
     constexpr DWORD SetMaterialState_Exit_3 = 0xB67C9D;
     constexpr DWORD AddSelfToDisplayList_Exit_1 = 0xB69D80;
     constexpr DWORD AddSelfToDisplayList_Exit_2 = 0xB69DA6;
-    constexpr DWORD SetVertexDataStateAndDrawPart_Exit = 0xB6A201;
+    constexpr DWORD SetVertexDataStateAndDrawPart_Exit_1 = 0xB6A201;
+    constexpr DWORD SetVertexDataStateAndDrawPart_Exit_2 = 0xB6A462;
     constexpr DWORD Init_Exit = 0x101C31D;
 
     const char decalMaterial[] = "overlaydecalmaterial";
@@ -167,7 +168,28 @@ namespace Decals
             push edi
             call ClampBounds
             add esp,0x4
-            jmp SetVertexDataStateAndDrawPart_Exit
+            jmp SetVertexDataStateAndDrawPart_Exit_1
+        }
+    }
+
+    // cLotSkirtOverlayGeometry::SetVertexDataStateAndDrawPart
+    // Flips overlay quad diagonals so triangles are built from points B->C instead of A->D
+    // Fixes square holes in decals caused by depth testing
+    // Thanks to polikarmike for figuring this out:
+    // https://github.com/spockthewok/TS2VisibleHoodFX/issues/9
+    void __declspec(naked) FlipOverlayDiagonal()
+    {
+        __asm {
+            mov [eax],bx
+            lea ecx,[ebx+0x1]
+            mov [eax+0x2],cx
+            mov [eax+0x4],dx
+            mov [eax+0x6],cx
+            lea ecx,[edx+0x1]
+            mov [eax+0x8],cx
+            mov [eax+0xA],dx
+            add eax,0xA
+            jmp SetVertexDataStateAndDrawPart_Exit_2
         }
     }
 }

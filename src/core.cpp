@@ -21,6 +21,7 @@ namespace Core
         Hooking::MakeJMP((0x7677B5 + Module::base), (DWORD)Decals::GetCurrentMaterial, 6);
         Hooking::MakeJMP((0x767B10 + Module::base), (DWORD)Decals::ColourDecals, 7);
         Hooking::MakeJMP((0x76A1FC + Module::base), (DWORD)Decals::CheckOverlayBounds, 5);
+        Hooking::MakeJMP((0x76A43B + Module::base), (DWORD)Decals::FlipOverlayDiagonal, 6);
 
         // Effect Maps
         Hooking::MakeJMP((0xBE2EB5 + Module::base), (DWORD)Maps::FixParticleEffectMap, 5);
@@ -33,13 +34,7 @@ namespace Core
 
         // Bridges
         if (Config::lotBridges)
-        {
-            Roads::AllowBridgesInLot();
-            Roads::PreserveOccupantManager();
-            Hooking::MakeJMP((0x6D55E2 + Module::base), (DWORD)Roads::SkipRoadsDestructor, 12);
-            Hooking::MakeJMP((0x6D210D + Module::base), (DWORD)Roads::TranslateBridgesToLot, 6);
-            Hooking::MakeJMP((0x6D214A + Module::base), (DWORD)Roads::RotateBridges, 7);
-        }
+            Roads::EnableNHoodBridgesInLot();
     }
 
     void Init()

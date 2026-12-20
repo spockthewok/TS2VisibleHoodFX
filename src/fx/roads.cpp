@@ -28,7 +28,7 @@ namespace Roads
     // Changes jump location for lots from early exit to bridge setup
     // We skip road occupant creation as lot skirt has its own road variants
     // Two push instructions moved before jump to account for this (preserves stack layout)
-    void AllowBridgesInLot()
+    static void CreateLotBridges()
     {
         Hooking::WriteToMemory((0x6D54A6 + Module::base), roadSkip, sizeof(roadSkip));
     }
@@ -36,7 +36,7 @@ namespace Roads
     // cNHoodOccupantManager::CreateMergedRoadGeometry
     // Prevents register storing occupant manager object being overwritten
     // Important as we need to check one of its vars for SkipRoadsDestructor()
-    void PreserveOccupantManager()
+    static void PreserveOccupantManager()
     {
         // MOV ESI,[ESI+0x64] -> MOV ECX,[ESI+0x64]
         Hooking::WriteToMemory((0x6D559F + Module::base), &ecxReg[0], sizeof(ecxReg[0]));
@@ -47,7 +47,7 @@ namespace Roads
     // cNHoodOccupantManager::CreateMergedRoadGeometry
     // Skips road occupant vector destructor when loading a lot
     // Game would crash here without this as our lot path skips constructor
-    void __declspec(naked) SkipRoadsDestructor()
+    static void __declspec(naked) SkipRoadsDestructor()
     {
         __asm {
             mov al,[esi+0xC1] // bool inNeighbourhood
@@ -79,7 +79,7 @@ namespace Roads
     // Game uses same approach for props and flora
     // Skips adding bridge piece if it lies outside current view distance bounds
     // We check bounds before translation so coords are still in range of 0-nhoodSize
-    void __declspec(naked) TranslateBridgesToLot()
+    static void __declspec(naked) TranslateBridgesToLot()
     {
         __asm {
             mov [esp+0x54],eax
@@ -133,7 +133,7 @@ namespace Roads
 
     // cNHoodOccupantManager::CreateSceneGraphNodeForRoadOccupantWithModel
     // Orients bridges to match current world rotation
-    void __declspec(naked) RotateBridges()
+    static void __declspec(naked) RotateBridges()
     {
         __asm {
             pushad
@@ -147,5 +147,14 @@ namespace Roads
             mov ecx,[esp+0x8C]
             jmp CreateSceneGraphNodeForRoadOccupantWithModel_Exit_2
         }
+    }
+
+    void EnableNHoodBridgesInLot()
+    {
+        CreateLotBridges();
+        PreserveOccupantManager();
+        Hooking::MakeJMP((0x6D55E2 + Module::base), (DWORD)SkipRoadsDestructor, 12);
+        Hooking::MakeJMP((0x6D210D + Module::base), (DWORD)TranslateBridgesToLot, 6);
+        Hooking::MakeJMP((0x6D214A + Module::base), (DWORD)RotateBridges, 7);
     }
 }
